@@ -10,34 +10,55 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div id="stage">
-    <div id="player"></div>
+  <button id="toggle" type="button" aria-label="Hide details" aria-expanded="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+  </button>
+  <div id="scroll">
+    <div id="shell">
 
-    <div id="progress"><div id="progress-fill"></div></div>
-    <img id="mark" src="assets/defluff.png" alt="" />
+      <!-- Per-highlight title + summary, swapped as each range plays -->
+      <header id="info" hidden>
+        <img class="badge" src="assets/defluff.png" alt="defluff" />
+        <div class="info-text">
+          <span id="counter" class="counter"></span>
+          <h1 id="title"></h1>
+          <p id="summary" class="summary"></p>
+        </div>
+      </header>
 
-    <!-- Start -->
-    <div id="start" class="overlay">
-      <img class="logo" src="assets/defluff.png" alt="defluff" />
-      <div class="action">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        <span id="start-label">Play the highlights</span>
+      <div id="video">
+        <div id="stage">
+          <div id="player"></div>
+
+          <div id="progress"><div id="progress-fill"></div></div>
+          <img id="mark" src="assets/defluff.png" alt="" />
+
+          <!-- Start -->
+          <div id="start" class="overlay">
+            <img class="logo" src="assets/defluff.png" alt="defluff" />
+            <div class="action">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <span id="start-label">Play the highlights</span>
+            </div>
+          </div>
+
+          <!-- End -->
+          <div id="end" class="overlay" hidden>
+            <img class="logo" src="assets/defluff.png" alt="defluff" />
+            <div class="action">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>
+              <span>Replay</span>
+            </div>
+          </div>
+
+          <!-- Error / usage -->
+          <div id="error" class="overlay error" hidden>
+            <img class="logo" src="assets/defluff.png" alt="defluff" />
+            <div class="sub" id="error-text"></div>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <!-- End -->
-    <div id="end" class="overlay" hidden>
-      <img class="logo" src="assets/defluff.png" alt="defluff" />
-      <div class="action">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>
-        <span>Replay</span>
-      </div>
-    </div>
-
-    <!-- Error / usage -->
-    <div id="error" class="overlay error" hidden>
-      <img class="logo" src="assets/defluff.png" alt="defluff" />
-      <div class="sub" id="error-text"></div>
     </div>
   </div>
 
